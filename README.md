@@ -7,7 +7,7 @@ ORBIT réunit un environnement de développement (DEV), une organisation scolair
 ## Fonctions du premier lot
 
 - Navigation entre Accueil, DEV, STUDY et Compte, avec thème sombre/clair et barre latérale rétractable.
-- **DEV desktop :** choisir un dossier avec le sélecteur système et consulter les éléments à sa racine. Lecture des noms seulement; aucun fichier n’est modifié ou envoyé.
+- **DEV desktop :** choisir un dossier avec le sélecteur système et parcourir ses sous-dossiers et prévisualiser les fichiers texte UTF-8 jusqu’à 512 Kio en lecture seule. Aucun fichier n’est modifié ou envoyé.
 - **STUDY :** créer, terminer, rouvrir et supprimer des devoirs. Les devoirs sont enregistrés dans IndexedDB sur l’appareil.
 - Les préférences de thème restent dans le stockage local du navigateur ou de la WebView.
 
