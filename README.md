@@ -1,30 +1,17 @@
 # ORBIT
 
-ORBIT réunit un environnement de développement (DEV), une organisation scolaire (STUDY), un tableau de bord, un compte, la synchronisation, le stockage et la collaboration.
+ORBIT est une application desktop locale pour développer et suivre des devoirs sur un même appareil.
 
-**État actuel :** première application web et coquille desktop Tauri 2. Les parcours locaux DEV et STUDY sont disponibles. Les comptes, workspaces distants, Git, l’éditeur, la synchronisation et le stockage cloud ne sont pas encore implémentés.
+Elle comprend pour le moment deux espaces :
 
-## Fonctions du premier lot
+- **DEV** : choisir un dossier, parcourir ses sous-dossiers et lire un aperçu textuel en lecture seule.
+- **STUDY** : créer, terminer, rouvrir et supprimer des devoirs, enregistrés localement.
 
-- Navigation entre Accueil, DEV, STUDY et Compte, avec thème sombre/clair et barre latérale rétractable.
-- **DEV desktop :** choisir un dossier avec le sélecteur système et parcourir ses sous-dossiers et prévisualiser les fichiers texte UTF-8 jusqu’à 512 Kio en lecture seule. Aucun fichier n’est modifié ou envoyé.
-- **STUDY :** créer, terminer, rouvrir et supprimer des devoirs. Les devoirs sont enregistrés dans IndexedDB sur l’appareil.
-- Les préférences de thème restent dans le stockage local du navigateur ou de la WebView.
+Cette première version utilise Tauri 2 et React. Aucun compte, synchronisation, stockage cloud, Git ou éditeur n’est encore configuré.
 
 Les données STUDY de ce prototype sont locales et ne sont ni synchronisées ni chiffrées par ORBIT. L’authentification n’est pas configurée.
 
-## Documentation
-
-- [Spécifications officielles](specs.md)
-- [Architecture](docs/ARCHITECTURE.md)
-- [Feuille de route](docs/ROADMAP.md)
-- [Décisions](docs/DECISIONS.md)
-- [Progression réelle](docs/PROGRESS.md)
-- [Politique de stockage](docs/STORAGE.md)
-- [Sécurité](docs/SECURITY.md)
-- [Linux — Arch](docs/PLATFORM-LINUX-ARCH.md)
-
-## Installer ORBIT sur Arch Linux
+## Installer sur Arch Linux
 
 Depuis le dépôt cloné, construis et installe le paquet Arch :
 
@@ -33,28 +20,51 @@ cd packaging/arch
 makepkg -si
 ```
 
-Après l’installation, ORBIT apparaît dans le menu des applications avec son icône. Tu peux le lancer depuis le menu comme les autres applications, sans taper de commande de lancement.
+Après l’installation, ouvre **ORBIT** depuis le menu des applications GNOME.
 
-Le paquet est construit depuis les sources sur l’ordinateur. Aucun paquet binaire préconstruit ni publication AUR n’est fourni pour le moment. Les détails sont dans le [guide Arch](docs/PLATFORM-LINUX-ARCH.md).
+Le paquet est construit depuis les sources de cet ordinateur. Aucun paquet binaire préconstruit, package AUR ou mise à jour automatique n’est fourni pour le moment.
 
-## Mettre à jour ORBIT
+## Télécharger ou mettre à jour
 
-Dans ORBIT, clique sur **Télécharger ORBIT** pour ouvrir les versions publiées dans ton navigateur, ou sur **Guide de mise à jour** pour suivre les étapes propres à ta distribution. Aucun paquet binaire préconstruit n’est publié actuellement. Sur Arch, le guide explique comment reconstruire et installer le paquet avec `makepkg -si`.
+Dans l’application, utilise les boutons de l’accueil :
+
+- **Télécharger ORBIT** ouvre la page des versions GitHub.
+- **Guide de mise à jour** ouvre les instructions adaptées à Linux.
+
+Sur Arch, ferme l’application, récupère les nouvelles sources et reconstruis le paquet :
+
+```sh
+cd ~/ORBIT
+git pull --ff-only origin main
+cd packaging/arch
+makepkg -si
+```
+
+Le détail des commandes et précautions est disponible dans le [guide Arch](docs/PLATFORM-LINUX-ARCH.md).
 
 ## Développement
 
-Prérequis : paquets système Tauri/WebKitGTK 4.1 indiqués dans le [guide Arch](docs/PLATFORM-LINUX-ARCH.md), Rust 1.90 ou plus récent, Node.js 22.12 ou plus récent et pnpm 11.25.
+Prérequis sur Arch :
 
-Si `pnpm` est introuvable, installe-le avec `curl -fsSL https://get.pnpm.io | sh -`, puis ferme et rouvre le terminal.
+- les paquets Tauri/WebKitGTK indiqués dans le [guide Arch](docs/PLATFORM-LINUX-ARCH.md)
+- Rust 1.90 ou plus récent
+- Node.js 22.12 ou plus récent
+- pnpm 11.25
 
-À la racine du dépôt, lance :
+Puis, à la racine du dépôt :
 
 ```sh
 pnpm install
 pnpm desktop:dev
 ```
 
-Pour lancer uniquement le frontend dans le navigateur : `pnpm dev`. La sélection des dossiers locaux est réservée au desktop Tauri.
+Pour lancer uniquement l’interface web :
+
+```sh
+pnpm dev
+```
+
+La sélection des dossiers locaux nécessite l’application desktop Tauri.
 
 ## Vérifications
 
@@ -65,12 +75,15 @@ pnpm build
 pnpm desktop:compile
 ```
 
-`desktop:compile` produit un binaire Rust release sans paquet système. `desktop:build` lance le paquetage AppImage et DEB configuré par Tauri; les paquets de distribution ne sont pas encore validés pour publication.
+`desktop:compile` produit un binaire release sans paquet système. `desktop:build` tente de produire les paquets AppImage et DEB configurés par Tauri.
 
-## Principes
+## Documentation
 
-- Les sources DEV restent sur le disque local ; PostgreSQL ne stockera que les métadonnées autorisées.
-- Les permissions sont vérifiées côté serveur et renforcées par RLS lorsqu’un backend sera ajouté.
-- Les fichiers STUDY restent locaux par défaut ; le cloud est utilisé seulement si nécessaire.
-- Aucun service payant obligatoire, dépense automatique ou publication GitHub sans autorisation.
-- Une fonction est décrite comme réalisée uniquement après son implémentation et sa vérification.
+- [Spécifications](specs.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Linux / Arch](docs/PLATFORM-LINUX-ARCH.md)
+- [Progression](docs/PROGRESS.md)
+- [Feuille de route](docs/ROADMAP.md)
+- [Décisions](docs/DECISIONS.md)
+- [Stockage](docs/STORAGE.md)
+- [Sécurité](docs/SECURITY.md)
