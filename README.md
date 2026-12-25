@@ -37,6 +37,10 @@ Après l’installation, ORBIT apparaît dans le menu des applications avec son 
 
 Le paquet est construit depuis les sources sur l’ordinateur. Aucun paquet binaire préconstruit ni publication AUR n’est fourni pour le moment. Les détails sont dans le [guide Arch](docs/PLATFORM-LINUX-ARCH.md).
 
+## Mettre à jour ORBIT
+
+Sur Arch, récupère les sources puis reconstruis le paquet avec `makepkg -si`. Les commandes et précautions figurent dans le [guide de mise à jour Arch](docs/PLATFORM-LINUX-ARCH.md#mettre-à-jour-orbit-sur-arch).
+
 ## Développement
 
 Prérequis : paquets système Tauri/WebKitGTK 4.1 indiqués dans le [guide Arch](docs/PLATFORM-LINUX-ARCH.md), Rust 1.90 ou plus récent, Node.js 22.12 ou plus récent et pnpm 11.25.
