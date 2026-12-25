@@ -39,7 +39,7 @@ Le paquet est construit depuis les sources sur l’ordinateur. Aucun paquet bina
 
 ## Mettre à jour ORBIT
 
-Sur Arch, récupère les sources puis reconstruis le paquet avec `makepkg -si`. Les commandes et précautions figurent dans le [guide de mise à jour Arch](docs/PLATFORM-LINUX-ARCH.md#mettre-à-jour-orbit-sur-arch).
+Dans ORBIT, clique sur **Télécharger ORBIT** pour ouvrir les versions publiées dans ton navigateur, ou sur **Guide de mise à jour** pour suivre les étapes propres à ta distribution. Aucun paquet binaire préconstruit n’est publié actuellement. Sur Arch, le guide explique comment reconstruire et installer le paquet avec `makepkg -si`.
 
 ## Développement
 

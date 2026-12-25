@@ -48,9 +48,15 @@ makepkg -si
 
 Cette procédure compile les sources sur l’ordinateur. Aucun paquet préconstruit téléchargeable ni publication AUR n’est fourni pour le moment. Le paquet et l’entrée du menu n’ont pas encore été construits et vérifiés sur une installation Arch propre.
 
+## Accéder aux versions et lancer l’application
+
+Depuis l’accueil d’ORBIT, clique sur **Télécharger ORBIT** pour ouvrir les versions publiées dans le navigateur. Aucun paquet binaire préconstruit n’est publié actuellement. Si un AppImage est publié ultérieurement, sur GNOME télécharge-le, autorise son exécution dans ses propriétés, puis double-clique dessus. L’AppImage nécessitera toujours les bibliothèques système indiquées dans les prérequis.
+
+Sur Arch, le paquet DEB n’est pas adapté : utilise le `PKGBUILD` ci-dessus pour construire et installer le paquet natif Arch. Une fois installé, ORBIT apparaît dans le menu GNOME et se lance comme une application ordinaire.
+
 ## Mettre à jour ORBIT sur Arch
 
-Ferme ORBIT et sauvegarde tes données locales importantes avant la mise à jour. Dans le terminal, place-toi dans le dépôt cloné (adapte le chemin à ton installation), puis récupère les sources.
+Dans l’application, clique sur **Guide de mise à jour** pour ouvrir ces instructions dans le navigateur du bureau. Les mises à jour ne sont pas installées automatiquement : ferme ORBIT et sauvegarde tes données locales importantes avant la mise à jour. Dans le terminal, place-toi dans le dépôt cloné (adapte le chemin à ton installation), puis récupère les sources.
 
 ```sh
 cd ~/ORBIT

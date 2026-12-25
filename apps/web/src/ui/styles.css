@@ -135,6 +135,11 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
 .local-notice { display: flex; align-items: flex-start; gap: 10px; padding: 13px 14px; border-top: 1px solid var(--line-soft); color: var(--muted); }
 .local-notice strong { display: block; margin-bottom: 3px; color: var(--text); font-size: 12px; font-weight: 550; }
 .local-notice p { margin: 0; font-size: 12px; line-height: 1.55; }
+.distribution-card { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 15px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); }
+.distribution-card h2 { margin: 0 0 5px; font-size: 14px; font-weight: 600; }
+.distribution-card p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+.distribution-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.distribution-error { margin: 0; color: #e48a82; font-size: 12px; }
 
 .button { display: inline-flex; align-items: center; justify-content: center; min-height: 36px; padding: 0 13px; border: 1px solid var(--line); border-radius: 5px; font-size: 13px; font-weight: 550; cursor: pointer; transition: background-color .12s ease, border-color .12s ease; }
 .button-primary { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); }
@@ -231,6 +236,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
   .module-copy span { max-width: 100%; font-size: 11px; }
   .module-status { display: none; }
   .local-notice { padding: 11px 4px; }
+  .distribution-card { align-items: flex-start; flex-direction: column; gap: 13px; padding: 13px; }
   .task-form { padding: 13px; }
   .task-form-fields { grid-template-columns: 1fr 1fr; }
   .task-title-field { grid-column: 1 / -1; }
