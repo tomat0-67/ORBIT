@@ -48,6 +48,29 @@ makepkg -si
 
 Cette procédure compile les sources sur l’ordinateur. Aucun paquet préconstruit téléchargeable ni publication AUR n’est fourni pour le moment. Le paquet et l’entrée du menu n’ont pas encore été construits et vérifiés sur une installation Arch propre.
 
+## Mettre à jour ORBIT sur Arch
+
+Ferme ORBIT et sauvegarde tes données locales importantes avant la mise à jour. Dans le terminal, place-toi dans le dépôt cloné (adapte le chemin à ton installation), puis récupère les sources.
+
+```sh
+cd ~/ORBIT
+git status
+git pull --ff-only origin main
+```
+
+Si tu as des modifications locales ou si Git refuse la mise à jour, conserve tes fichiers et résous la situation avant de continuer. Ne lance pas de réinitialisation forcée.
+
+Si ORBIT est installé avec le PKGBUILD, reconstruis et installe le paquet depuis le dépôt mis à jour.
+
+```sh
+cd packaging/arch
+makepkg -si
+```
+
+Accepte l’installation du paquet lorsque pacman le propose. Le PKGBUILD récupère la branche distante main et peut donc inclure des changements plus récents que ton clone. Si pacman indique que la version est déjà installée, accepte la réinstallation pour remplacer le binaire. Relance ORBIT depuis le menu des applications.
+
+Pour une installation de développement, depuis la racine du dépôt, lance `pnpm install` puis `pnpm desktop:dev`.
+
 ## Lancer en mode développement
 
 À la racine du dépôt, et non dans `/home/` ou un autre dossier personnel :
