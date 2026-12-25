@@ -37,6 +37,27 @@ describe('ORBIT workspace shell', () => {
     expect(screen.getByRole('heading', { name: 'Pas encore de compte' })).toBeInTheDocument()
   })
 
+  it('opens the download page from the home screen', async () => {
+    const user = userEvent.setup()
+    const openWindow = vi.spyOn(window, 'open').mockImplementation(() => null)
+    render(<App />)
+
+    await user.click(screen.getByRole('button', { name: 'Télécharger ORBIT' }))
+    await user.click(screen.getByRole('button', { name: 'Guide de mise à jour' }))
+
+    expect(openWindow).toHaveBeenCalledWith(
+      'https://github.com/tomat0-67/ORBIT/releases',
+      '_blank',
+      'noopener,noreferrer',
+    )
+    expect(openWindow).toHaveBeenCalledWith(
+      'https://github.com/tomat0-67/ORBIT/blob/main/docs/PLATFORM-LINUX-ARCH.md',
+      '_blank',
+      'noopener,noreferrer',
+    )
+    openWindow.mockRestore()
+  })
+
   it('toggles the theme and remembers the choice on this device', async () => {
     const user = userEvent.setup()
     const { container } = render(<App />)

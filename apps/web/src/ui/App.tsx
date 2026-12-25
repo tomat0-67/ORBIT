@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from 'react'
+import { invoke, isTauri } from '@tauri-apps/api/core'
 import { DevPanel } from '../modules/dev/DevPanel'
 import { StudyPanel } from '../modules/study/StudyPanel'
 
@@ -13,6 +14,11 @@ const sections: { id: Section; label: string; title: string; description: string
 ]
 
 const themeKey = 'orbit.theme'
+const externalLinks = {
+  downloads: 'https://github.com/tomat0-67/ORBIT/releases',
+  updates: 'https://github.com/tomat0-67/ORBIT/blob/main/docs/PLATFORM-LINUX-ARCH.md',
+} as const
+type ExternalLink = keyof typeof externalLinks
 
 function readTheme(): Theme {
   try {
@@ -45,7 +51,7 @@ function sectionIcon(section: Section) {
   return 'user'
 }
 
-function ModulePanel({ section, onNavigate }: { section: Section; onNavigate: (next: Section) => void }) {
+function ModulePanel({ section, onNavigate, onOpenExternalLink }: { section: Section; onNavigate: (next: Section) => void; onOpenExternalLink: (target: ExternalLink) => void }) {
   if (section === 'dashboard') {
     return (
       <div className="home-layout">
@@ -59,6 +65,16 @@ function ModulePanel({ section, onNavigate }: { section: Section; onNavigate: (n
           <div className="module-list">
             <ModuleRow title="DEV" description="Dossiers et projets présents sur ton ordinateur." icon="code" status="Disponible" onClick={() => onNavigate('dev')} />
             <ModuleRow title="STUDY" description="Devoirs et échéances enregistrés sur cet appareil." icon="book" status="Disponible" onClick={() => onNavigate('study')} />
+          </div>
+        </section>
+        <section className="distribution-card" aria-labelledby="distribution-title">
+          <div>
+            <h2 id="distribution-title">Télécharger et mettre à jour</h2>
+            <p>Consulte les versions publiées ou le guide Arch. Aucun paquet binaire préconstruit n’est encore disponible.</p>
+          </div>
+          <div className="distribution-actions">
+            <button className="button button-primary" onClick={() => onOpenExternalLink('downloads')}>Télécharger ORBIT</button>
+            <button className="button button-secondary" onClick={() => onOpenExternalLink('updates')}>Guide de mise à jour</button>
           </div>
         </section>
         <section className="local-notice" aria-label="Stockage local">
@@ -99,7 +115,21 @@ export function App() {
   const [active, setActive] = useState<Section>('dashboard')
   const [theme, setTheme] = useState<Theme>(readTheme)
   const [collapsed, setCollapsed] = useState(false)
+  const [externalLinkError, setExternalLinkError] = useState('')
   const current = sections.find((section) => section.id === active) ?? sections[0]!
+
+  async function openExternalLink(target: ExternalLink) {
+    setExternalLinkError('')
+    try {
+      if (isTauri()) {
+        await invoke('open_external_link', { target })
+      } else {
+        window.open(externalLinks[target], '_blank', 'noopener,noreferrer')
+      }
+    } catch (error) {
+      setExternalLinkError(error instanceof Error ? error.message : String(error))
+    }
+  }
 
   function toggleTheme() {
     const next: Theme = theme === 'dark' ? 'light' : 'dark'
@@ -135,7 +165,8 @@ export function App() {
         </header>
         <main className="page-content">
           <div className="page-heading"><div><h1>{current.title}</h1><p>{current.description}</p></div></div>
-          <ModulePanel section={active} onNavigate={setActive} />
+          <ModulePanel section={active} onNavigate={setActive} onOpenExternalLink={openExternalLink} />
+          {externalLinkError && <p className="distribution-error" role="alert">{externalLinkError}</p>}
           <footer className="page-footer"><span>ORBIT <b>·</b> Version 0.1</span><span>Les données restent sur cet appareil.</span></footer>
         </main>
       </div>
