@@ -1,4 +1,5 @@
 export interface ProjectEntry {
+  size?: number
   name: string
   kind: 'directory' | 'file'
 }
