@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { ProjectEntry } from './fileSystemPort'
-import { childPath, fileExtension, searchLoaded } from './explorer'
+import { childPath, fileExtension, formatSize, searchLoaded } from './explorer'
 import { tauriFileSystem } from './tauriFileSystem'
 
 type Item = ProjectEntry & { path: string }
@@ -14,6 +14,7 @@ export function DevPanel() {
   const [error, setError] = useState('')
   const [query, setQuery] = useState('')
   const [recent, setRecent] = useState<Item[]>([])
+  const [visible, setVisible] = useState<Record<string, number>>({})
   const [preview, setPreview] = useState<{ name: string; content: string } | null>(null)
 
   async function choose() {
@@ -24,7 +25,7 @@ export function DevPanel() {
       if (!selected) return
       const entries = await tauriFileSystem.readDirectory(selected)
       setRoot(selected); setCache({ [selected]: entries }); setExpanded([selected])
-      setPreview(null); setRecent([]); setQuery('')
+      setPreview(null); setRecent([]); setQuery(''); setVisible({})
     } catch { setError('Impossible d’ouvrir ce dossier. Vérifie son accès.') }
     finally { setBusy(false) }
   }
@@ -46,7 +47,7 @@ export function DevPanel() {
     setBusy(true); setError('')
     try {
       const entries = await tauriFileSystem.readDirectory(root)
-      setCache({ [root]: entries }); setExpanded([root]); setPreview(null); setRecent([])
+      setCache({ [root]: entries }); setExpanded([root]); setPreview(null); setRecent([]); setVisible({})
     } catch { setError('Le dossier racine est inaccessible. Sélectionne à nouveau le projet.') }
     finally { setBusy(false) }
   }
@@ -70,6 +71,10 @@ export function DevPanel() {
     })
   }
   const matches = searchLoaded(cache, query).map(item => ({ ...item, kind: item.kind }))
+  function more(path: string) {
+    const count = visible[path] ?? 200
+    return items(path).length > count ? <button className="button" onClick={() => setVisible(v => ({ ...v, [path]: count + 200 }))}>Afficher plus</button> : null
+  }
   function row(item: Item, depth: number) {
     const dir = item.kind === 'directory'
     const open = expanded.includes(item.path)
@@ -77,9 +82,9 @@ export function DevPanel() {
       <button className="file-row folder-button" disabled={busy} aria-expanded={dir ? open : undefined}
         onClick={() => dir ? toggle(item.path) : openFile(item)}>
         <span>{dir ? open ? '▾' : '▸' : 'F'}</span><span>{item.name}</span>
-        <small>{dir ? 'Dossier' : fileExtension(item.name) || 'Fichier'}</small>
+        <small>{dir ? 'Dossier' : (fileExtension(item.name) || 'Fichier') + ' · ' + formatSize(item.size)}</small>
       </button>
-      {dir && open && <div>{items(item.path).map(child => row(child, depth + 1))}</div>}
+      {dir && open && <div>{items(item.path).slice(0, visible[item.path] ?? 200).map(child => row(child, depth + 1))}{more(item.path)}</div>}
     </div>
   }
   return <section className="dev-workspace">
@@ -95,7 +100,7 @@ export function DevPanel() {
         <input aria-label="Rechercher dans les dossiers chargés" placeholder="Rechercher les noms chargés" value={query} onChange={e => setQuery(e.target.value)} />
       </div>
       <div className="file-list">{query.trim() ? matches.length ? matches.map(i => row(i, 0)) : <p>Aucun résultat chargé.</p>
-        : items(root).length ? items(root).map(i => row(i, 0)) : <p>Ce dossier est vide.</p>}</div>
+        : items(root).length ? items(root).slice(0, visible[root] ?? 200).map(i => row(i, 0)) : <p>Ce dossier est vide.</p>}{!query.trim() && more(root)}</div>
       {recent.length > 0 && <section><h3>Fichiers récents</h3>{recent.map(i => <button key={i.path} className="button" disabled={busy} onClick={() => openFile(i)}>{i.name}</button>)}</section>}
       {preview && <section className="dev-file-preview"><div className="file-list-heading">{preview.name}
         <button className="button" onClick={() => setPreview(null)}>Fermer</button></div>
