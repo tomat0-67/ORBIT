@@ -18,7 +18,7 @@ export function DevPanel() {
   const [preview, setPreview] = useState<{ name: string; content: string } | null>(null)
 
   async function choose() {
-    if (!tauriFileSystem.isAvailable()) { setError('Disponible dans ORBIT Desktop.'); return }
+    if (!tauriFileSystem.isAvailable()) { setError('La sélection de dossiers est disponible dans l’application desktop ORBIT.'); return }
     setBusy(true); setError('')
     try {
       const selected = await tauriFileSystem.chooseProjectDirectory()
