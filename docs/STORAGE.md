@@ -36,3 +36,9 @@ SHA-256 peut identifier des contenus identiques, jamais autoriser leur partage. 
 ## Conservation
 
 Définir rétention, sauvegardes/restauration, export et suppression avant le cloud. Ne supprimer aucune donnée utilisateur sans autorisation et comportement clairement défini. Les données IndexedDB du prototype n’ont pas encore de sauvegarde ou d’export intégré.
+
+## Fiabilité IndexedDB du lot 1
+
+Le magasin `studyTasks` reste en version 1. Les modifications comparent l’état attendu dans une transaction et la limite de 200 est contrôlée dans cette même transaction. Les données invalides restent conservées et sont signalées à la lecture.
+
+Une future migration devra augmenter la version et transformer les données dans `onupgradeneeded` au sein de la transaction de mise à niveau. Tester chaque version source et les connexions bloquantes. Les connexions se ferment lors de `versionchange`. Prévoir export et restauration avant toute transformation destructive.
