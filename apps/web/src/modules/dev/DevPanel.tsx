@@ -65,15 +65,15 @@ export function DevPanel() {
         : 'Fichier inaccessible ou supprimé. Actualise le projet.')
     } finally { setBusy(false) }
   }
-  function items(path: string): Item[] {
-    return (cache[path] ?? []).flatMap(entry => {
+  function items(path: string, limit = Infinity): Item[] {
+    return (cache[path] ?? []).slice(0, limit).flatMap(entry => {
       try { return [{ ...entry, path: childPath(path, entry.name) }] } catch { return [] }
     })
   }
   const matches = searchLoaded(cache, query).map(item => ({ ...item, kind: item.kind }))
   function more(path: string) {
     const count = visible[path] ?? 200
-    return items(path).length > count ? <button className="button" onClick={() => setVisible(v => ({ ...v, [path]: count + 200 }))}>Afficher plus</button> : null
+    return (cache[path]?.length ?? 0) > count ? <button className="button" onClick={() => setVisible(v => ({ ...v, [path]: count + 200 }))}>Afficher plus</button> : null
   }
   function row(item: Item, depth: number) {
     const dir = item.kind === 'directory'
@@ -84,7 +84,7 @@ export function DevPanel() {
         <span>{dir ? open ? '▾' : '▸' : 'F'}</span><span>{item.name}</span>
         <small>{dir ? 'Dossier' : (fileExtension(item.name) || 'Fichier') + ' · ' + formatSize(item.size)}</small>
       </button>
-      {dir && open && <div>{items(item.path).slice(0, visible[item.path] ?? 200).map(child => row(child, depth + 1))}{more(item.path)}</div>}
+      {dir && open && <div>{items(item.path, visible[item.path] ?? 200).map(child => row(child, depth + 1))}{more(item.path)}</div>}
     </div>
   }
   return <section className="dev-workspace">
@@ -100,7 +100,7 @@ export function DevPanel() {
         <input aria-label="Rechercher dans les dossiers chargés" placeholder="Rechercher les noms chargés" value={query} onChange={e => setQuery(e.target.value)} />
       </div>
       <div className="file-list">{query.trim() ? matches.length ? matches.map(i => row(i, 0)) : <p>Aucun résultat chargé.</p>
-        : items(root).length ? items(root).slice(0, visible[root] ?? 200).map(i => row(i, 0)) : <p>Ce dossier est vide.</p>}{!query.trim() && more(root)}</div>
+        : items(root).length ? items(root, visible[root] ?? 200).map(i => row(i, 0)) : <p>Ce dossier est vide.</p>}{!query.trim() && more(root)}</div>
       {recent.length > 0 && <section><h3>Fichiers récents</h3>{recent.map(i => <button key={i.path} className="button" disabled={busy} onClick={() => openFile(i)}>{i.name}</button>)}</section>}
       {preview && <section className="dev-file-preview"><div className="file-list-heading">{preview.name}
         <button className="button" onClick={() => setPreview(null)}>Fermer</button></div>
