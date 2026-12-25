@@ -1,19 +1,11 @@
 import { useState } from 'react'
 import type { ProjectEntry } from './fileSystemPort'
+import { childPath, fileExtension, searchLoaded } from './explorer'
 import { tauriFileSystem } from './tauriFileSystem'
 
-type Item = { path: string; name: string; kind: ProjectEntry['kind'] }
+type Item = ProjectEntry & { path: string }
 const LIMIT = 512 * 1024
-function childPath(parent: string, name: string) {
-  if (!name || name === '.' || name === '..' || name.includes('/')) throw new Error('Nom invalide')
-  return parent.replace(/\/$/, '') + '/' + name
-}
 function label(path: string) { return path.split('/').filter(Boolean).at(-1) || '/' }
-function extension(name: string) {
-  const index = name.lastIndexOf('.')
-  return index > 0 ? name.slice(index + 1).toLowerCase() : ''
-}
-
 export function DevPanel() {
   const [root, setRoot] = useState('')
   const [cache, setCache] = useState<Record<string, ProjectEntry[]>>({})
@@ -77,7 +69,7 @@ export function DevPanel() {
       try { return [{ ...entry, path: childPath(path, entry.name) }] } catch { return [] }
     })
   }
-  const matches = query.trim() ? Object.keys(cache).flatMap(items).filter(i => i.name.toLowerCase().includes(query.trim().toLowerCase())).slice(0, 200) : []
+  const matches = searchLoaded(cache, query).map(item => ({ ...item, kind: item.kind }))
   function row(item: Item, depth: number) {
     const dir = item.kind === 'directory'
     const open = expanded.includes(item.path)
@@ -85,7 +77,7 @@ export function DevPanel() {
       <button className="file-row folder-button" disabled={busy} aria-expanded={dir ? open : undefined}
         onClick={() => dir ? toggle(item.path) : openFile(item)}>
         <span>{dir ? open ? '▾' : '▸' : 'F'}</span><span>{item.name}</span>
-        <small>{dir ? 'Dossier' : extension(item.name) || 'Fichier'}</small>
+        <small>{dir ? 'Dossier' : fileExtension(item.name) || 'Fichier'}</small>
       </button>
       {dir && open && <div>{items(item.path).map(child => row(child, depth + 1))}</div>}
     </div>
