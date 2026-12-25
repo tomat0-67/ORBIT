@@ -65,7 +65,7 @@ describe('ORBIT workspace shell', () => {
     const user = userEvent.setup()
     render(<App />)
     const nav = within(screen.getByRole('navigation', { name: 'Navigation principale' }))
-    await user.click(nav.getByRole('button', { name: 'ORBIT STUDY' }))
+    await user.click(nav.getByRole('button', { name: 'STUDY' }))
 
     await user.type(screen.getByRole('textbox', { name: 'Nom du devoir' }), 'Réviser les fractions')
     await user.type(screen.getByRole('textbox', { name: 'Matière' }), 'Mathématiques')
