@@ -55,3 +55,6 @@ Pas d’authentification, compte distant, workspace partagé, rôles/RLS, cours,
 ## Suite logique
 
 Ajouter des tests des limites et erreurs de l’aperçu, puis intégrer Git local. La validation du dialogue et de l’aperçu dans le desktop Arch reste à faire.
+## Lot 1 — fiabilité Linux
+
+Voir [le rapport du lot 1](LOT-1-LINUX.md) pour les corrections, résultats des commandes et limites de validation. La compilation native reste à confirmer après un dépassement de quota disque.
